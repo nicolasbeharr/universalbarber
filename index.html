@@ -1,0 +1,600 @@
+<!doctype html>
+<!-- Vista previa preparada por Nicolás Behar (Servicios IA), diciembre 2026. Fotos de muestra de Unsplash. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Universal Barber Salon · Barbería familiar en Caguas</title>
+<meta name="description" content="La barbería de toda la familia en la Ave. Pino, Caguas. Cortes para nenes, muchachos y caballeros, con calma y un rincón para los más chiquitos. Martes a sábado, 9 a 6.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Nicolás Behar">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Universal Barber Salon · Caguas">
+<meta property="og:description" content="La barbería de toda la familia, en la Ave. Pino. Pide tu turno por WhatsApp.">
+<meta property="og:image" content="img/hero-m.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ede2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg" imagesrcset="img/hero-m.jpg 800w, img/hero.jpg 1600w" imagesizes="(max-width: 860px) 100vw, 46vw">
+<style>
+:root {
+  --paper: #f3ede2; --paper-2: #e9e0d0; --paper-3: #ddd2bf;
+  --ink: #13233a; --ink-2: #1c3150; --muted: #56607a; --line: rgba(19,35,58,.14);
+  --clay: #b4502a; --clay-text: #9c4120; --clay-soft: #e8c9b4;
+  --on-ink: #f3ede2; --on-ink-muted: #b9c0cf; --line-ink: rgba(243,237,226,.16);
+  --display: "Young Serif", Georgia, "Times New Roman", serif;
+  --text: "Figtree", system-ui, -apple-system, sans-serif;
+  --wrap: 1240px; --gut: clamp(20px, 4vw, 56px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gut)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: var(--on-ink); padding: 12px 16px; font-weight: 600; border-radius: 8px; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; letter-spacing: -.01em; }
+em { font-style: normal; }
+
+/* preview chip: only in the demo */
+.preview { display: flex; justify-content: center; padding: 8px var(--gut); background: var(--ink); color: var(--on-ink); font-size: 13.5px; line-height: 20px; letter-spacing: .01em; }
+.preview span { display: inline-flex; align-items: center; gap: 10px; }
+.preview i { width: 6px; height: 6px; border-radius: 50%; background: var(--clay-soft); flex: none; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(243,237,226,.9); backdrop-filter: saturate(150%) blur(12px); -webkit-backdrop-filter: saturate(150%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav__bar { display: flex; align-items: center; gap: 28px; height: 76px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.logo svg { width: 38px; height: 38px; flex: none; }
+.logo__txt { display: flex; flex-direction: column; line-height: 1; }
+.logo__name { font: 400 23px/1 var(--display); }
+.logo__sub { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 5px; font-weight: 600; }
+.nav__links { display: flex; gap: 30px; }
+.nav__links a { text-decoration: none; font-weight: 500; font-size: 15.5px; position: relative; padding: 12px 0; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .25s var(--ease-out); }
+.lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--paper-2); }
+.lang button { font: 600 13px/1 var(--text); letter-spacing: .05em; height: 38px; min-width: 44px; padding: 0 12px; border-radius: 999px; background: none; border: 0; color: var(--muted); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.lang button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(19,35,58,.12); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; font: 600 16px/1 var(--text); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .16s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.97); }
+.btn--main { background: var(--ink); color: var(--on-ink); }
+.btn--line { border-color: rgba(19,35,58,.28); color: var(--ink); }
+.btn--sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn .arrow { width: 18px; height: 18px; transition: transform .2s var(--ease-out); }
+.on-ink .btn--main { background: var(--paper); color: var(--ink); }
+.on-ink .btn--line { border-color: rgba(243,237,226,.35); color: var(--on-ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn--main:hover { background: var(--ink-2); box-shadow: 0 10px 24px -12px rgba(19,35,58,.6); }
+  .btn--line:hover { border-color: var(--ink); background: rgba(19,35,58,.04); }
+  .on-ink .btn--main:hover { background: #fff; }
+  .on-ink .btn--line:hover { border-color: var(--on-ink); background: rgba(243,237,226,.06); }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .lang button:not([aria-pressed="true"]):hover { color: var(--ink); }
+}
+
+/* hero */
+.hero { padding: clamp(28px, 4vw, 56px) 0 clamp(40px, 5vw, 72px); min-height: calc(100svh - 76px - 36px); display: flex; align-items: center; }
+.hero__grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 5vw, 88px); align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--clay-text); margin-bottom: 26px; }
+.eyebrow svg { width: 16px; height: 16px; }
+h1 { font-size: clamp(46px, 6.2vw, 92px); line-height: 1.02; letter-spacing: -.02em; max-width: 11ch; margin-bottom: 26px; }
+h1 em { color: var(--clay-text); }
+.lead { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.6; color: var(--muted); max-width: 44ch; margin: 0 0 34px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 0; margin: 44px 0 0; padding: 0; }
+.facts div { padding: 0 28px; border-left: 1px solid var(--line); }
+.facts div:first-child { padding-left: 0; border-left: 0; }
+.facts dt { font: 400 30px/1 var(--display); display: flex; align-items: center; gap: 6px; }
+.facts dt svg { width: 18px; height: 18px; color: var(--clay); }
+.facts dd { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+.arch { position: relative; justify-self: end; width: 100%; max-width: 520px; }
+.arch__rings { position: absolute; top: -7%; left: -10%; width: 120%; height: 110%; color: var(--clay); pointer-events: none; z-index: 0; }
+.arch__rings circle, .arch__rings ellipse { fill: none; stroke: currentColor; stroke-width: 1; opacity: .5; }
+.arch__img { position: relative; z-index: 1; aspect-ratio: 4 / 5.2; border-radius: 999px 999px var(--r) var(--r); overflow: hidden; background: var(--paper-3); }
+.arch__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+
+/* hero entrance, once */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes unveil { from { clip-path: inset(100% 0 0 0 round 999px 999px 14px 14px); } to { clip-path: inset(0 0 0 0 round 999px 999px 14px 14px); } }
+@keyframes settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+[data-enter] .in { opacity: 0; animation: rise .7s var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+[data-enter] .arch__img { animation: unveil 1.1s var(--ease-io) .1s both; }
+[data-enter] .arch__img img { animation: settle 1.6s var(--ease-out) .1s both; }
+[data-enter] .arch__rings > * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--ease-out) forwards; animation-delay: calc(.5s + var(--i, 0) * .14s); }
+
+/* sections */
+.sec { padding: clamp(84px, 10vw, 140px) 0; }
+.sec-head { display: grid; grid-template-columns: 1fr auto; justify-items: start; gap: 24px 48px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+.h2 { font-size: clamp(38px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -.02em; max-width: 15ch; }
+.h2 em { color: var(--clay); }
+.sec-head p { margin: 0; max-width: 40ch; color: var(--muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+::selection { background: var(--ink); color: var(--paper); }
+html { scrollbar-color: rgba(19,35,58,.35) var(--paper); caret-color: var(--clay); accent-color: var(--ink); }
+.sec-head .link { justify-self: start; }
+.kick { display: block; font: 600 13px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; color: var(--clay-text); margin-bottom: 18px; }
+
+/* ages */
+.ages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.age { position: relative; display: flex; flex-direction: column; text-decoration: none; background: var(--paper-2); border-radius: var(--r); overflow: hidden; transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.age__img { aspect-ratio: 4 / 4.4; overflow: hidden; }
+.age__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.age__body { padding: 24px 24px 26px; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: baseline; }
+.age h3 { font-size: 30px; line-height: 1.1; }
+.age .from { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.age .from b { font: 400 22px/1 var(--display); color: var(--ink); margin-left: 4px; }
+.age p { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .age:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(19,35,58,.45); }
+  .age:hover .age__img img { transform: scale(1.03); }
+}
+
+/* kids band */
+.kids { background: var(--ink); color: var(--on-ink); }
+.kids__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
+.kids__img { aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; }
+.kids__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.kids .h2 { color: var(--on-ink); }
+.kids .h2 em { color: var(--clay-soft); }
+.kids .kick { color: var(--clay-soft); }
+.kids__lead { color: var(--on-ink-muted); font-size: 19px; max-width: 46ch; margin: 24px 0 40px; }
+.perks { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line-ink); }
+.perks li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line-ink); align-items: start; }
+.perks svg { width: 28px; height: 28px; color: var(--clay-soft); margin-top: 2px; }
+.perks b { display: block; font-weight: 600; font-size: 17px; margin-bottom: 2px; }
+.perks span { color: var(--on-ink-muted); font-size: 15.5px; }
+
+/* menu */
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr .82fr; gap: clamp(32px, 4vw, 64px); align-items: start; }
+.menu h3 { font: 600 13px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; color: var(--clay-text); margin: 0 0 6px; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.menu .n { font: 400 22px/1.2 var(--display); }
+.menu .p { font: 400 22px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.menu .d { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+.menu-photo { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5.4; position: sticky; top: 100px; }
+.menu-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* calm: word highlight moment */
+.calm { background: var(--paper-2); }
+.calm__grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.say { font: 400 clamp(32px, 3.6vw, 54px)/1.18 var(--display); letter-spacing: -.015em; margin: 0; }
+.say .w { color: rgba(19,35,58,.2); transition: color .35s ease; }
+.say .w.on { color: var(--ink); }
+.say .w.on.hl { color: var(--clay); }
+.calm__side { display: grid; gap: 16px; }
+.calm__side .ph { border-radius: var(--r); overflow: hidden; }
+.calm__side .ph img { width: 100%; height: 100%; object-fit: cover; }
+.calm__side .ph:first-child { aspect-ratio: 4 / 3; }
+.calm__side .ph:last-child { aspect-ratio: 4 / 3.2; }
+
+/* gallery */
+.gal { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(140px, 14vw, 205px); gap: 14px; }
+.gal .ph { border-radius: var(--r); overflow: hidden; background: var(--paper-3); }
+.gal .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.gal .ph:nth-child(1) { grid-column: span 4; grid-row: span 3; }
+.gal .ph:nth-child(2) { grid-column: span 5; grid-row: span 2; }
+.gal .ph:nth-child(3) { grid-column: span 3; grid-row: span 2; }
+.gal .ph:nth-child(4) { grid-column: span 3; grid-row: span 1; }
+.gal .ph:nth-child(5) { grid-column: span 5; grid-row: span 1; }
+@media (hover: hover) and (pointer: fine) { .gal .ph:hover img { transform: scale(1.03); } }
+
+/* reviews */
+.rev-top { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: 52px; }
+.score { font: 400 clamp(110px, 13vw, 190px)/.8 var(--display); letter-spacing: -.04em; }
+.stars { display: flex; gap: 3px; color: var(--clay); margin-bottom: 12px; }
+.stars svg { width: 22px; height: 22px; }
+.rev-top p { margin: 12px 0 0; color: var(--muted); }
+.quotes { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.q { margin: 0; background: var(--paper-2); border-radius: var(--r); padding: 32px 30px 28px; display: flex; flex-direction: column; gap: 24px; }
+.q blockquote { margin: 0; font-size: 18.5px; line-height: 1.55; }
+.q:first-child { background: #9c4120; color: #fff; }
+.q:first-child blockquote { font: 400 clamp(26px, 2.3vw, 34px)/1.2 var(--display); letter-spacing: -.01em; }
+.q figcaption { margin-top: auto; font-size: 14px; color: var(--muted); }
+.q:first-child figcaption { color: #fbeee6; }
+.link { font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 4px; transition: background-size .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .link:hover { background-size: 0 1.5px; background-position: 100% 100%; } }
+.rev-link { margin: 36px 0 0; }
+
+/* visit */
+.visit { background: var(--ink); color: var(--on-ink); }
+.street { font: 400 clamp(72px, 12vw, 176px)/.9 var(--display); letter-spacing: -.035em; margin: 0 0 18px; }
+.street em { color: var(--clay-soft); }
+.landmark { font-size: clamp(18px, 1.6vw, 22px); color: var(--on-ink-muted); margin: 0 0 clamp(40px, 5vw, 64px); max-width: 52ch; }
+.landmark b { color: var(--on-ink); font-weight: 600; }
+.visit__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: stretch; }
+.open { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+.open i { width: 9px; height: 9px; border-radius: 50%; background: var(--on-ink-muted); }
+.open.is-open i { background: #4fd18b; box-shadow: 0 0 0 4px rgba(79,209,139,.18); }
+.hours { width: 100%; border-collapse: collapse; margin-bottom: 36px; }
+.hours th, .hours td { text-align: left; padding: 13px 0; border-bottom: 1px solid var(--line-ink); font-weight: 400; font-size: 16px; color: var(--on-ink-muted); }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours tr.today th, .hours tr.today td { color: var(--on-ink); font-weight: 600; }
+.hours tr.today th::after { content: attr(data-today); margin-left: 10px; font: 700 11px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--clay-soft); }
+.map { position: relative; min-height: 440px; border-radius: var(--r); overflow: hidden; background: var(--ink-2); }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.85) contrast(1.05); }
+
+/* footer */
+footer { padding: 48px 0 40px; color: var(--muted); font-size: 14.5px; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.foot nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.foot a { text-decoration: none; padding: 10px 0; }
+@media (hover: hover) and (pointer: fine) { .foot a:hover { color: var(--ink); } }
+.legal { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+
+/* phone bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(243,237,226,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease-out); }
+.bar.show { transform: none; }
+.bar .btn { flex: 1; min-height: 50px; }
+
+@media (max-width: 1060px) {
+  .nav__links { display: none; }
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+  .menu-photo { grid-column: 1 / -1; position: static; aspect-ratio: 16 / 8; }
+  .quotes { grid-template-columns: 1fr 1fr; }
+  .q:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .hero { min-height: 0; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .arch { justify-self: center; max-width: 440px; order: -1; }
+  .ages { grid-template-columns: 1fr; }
+  .age { display: grid; grid-template-columns: 42% 1fr; }
+  .age__img { aspect-ratio: auto; min-height: 220px; }
+  .age__body { grid-template-columns: 1fr; align-content: center; }
+  .kids__grid, .calm__grid, .visit__grid { grid-template-columns: 1fr; }
+  .kids__img { aspect-ratio: 16 / 11; }
+  .sec-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .preview { font-size: 12.5px; }
+  .nav__bar { height: 64px; gap: 10px; }
+  .logo svg { width: 32px; height: 32px; }
+  .logo__name { font-size: 20px; }
+  .nav .btn--sm { display: none; }
+  .hero { padding-top: 20px; }
+  .arch { max-width: 236px; }
+  .actions .btn { flex: 1 1 100%; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
+  .facts div { padding: 0 10px; }
+  .facts dt { font-size: 24px; }
+  .facts dd { font-size: 12.5px; line-height: 1.35; }
+  .age { grid-template-columns: 1fr; }
+  .age__img { aspect-ratio: 16 / 11; min-height: 0; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-photo { aspect-ratio: 4 / 3; }
+  .calm__side { grid-template-columns: 1fr 1fr; }
+  .calm__side .ph:first-child, .calm__side .ph:last-child { aspect-ratio: 3 / 4; }
+  .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 10px; }
+  .gal .ph:nth-child(n) { grid-column: span 1; grid-row: span 2; }
+  .gal .ph:nth-child(5) { grid-column: span 2; grid-row: span 1; }
+  .rev-top { grid-template-columns: 1fr; gap: 12px; }
+  .quotes { grid-template-columns: 1fr; }
+  .map { min-height: 320px; }
+  .bar { display: flex; }
+  footer { padding-bottom: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+  [data-enter] .in { opacity: 1; }
+  .say .w { color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Ir al contenido</a>
+<div class="preview"><span><i aria-hidden="true"></i><span data-en="Preview · everything can be changed to your liking">Vista previa · se personaliza a tu gusto</span></span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="#top" aria-label="Universal Barber Salon, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#13233a" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="8" ry="18.5" fill="none" stroke="#13233a" stroke-width="1.5"/><path d="M2 20h36" stroke="#b4502a" stroke-width="1.5"/><path d="M5.5 11h29M5.5 29h29" stroke="#13233a" stroke-width="1" opacity=".5"/></svg>
+      <span class="logo__txt"><span class="logo__name">Universal</span><span class="logo__sub">Barber Salon · Caguas</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#edades" data-en="Haircuts">Cortes</a>
+      <a href="#nenes" data-en="For kids">Para nenes</a>
+      <a href="#precios" data-en="Prices">Precios</a>
+      <a href="#visita" data-en="Visit">Visítanos</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn--main btn--sm" data-wa href="https://wa.me/17879449622" data-en="Book a time">Pedir turno</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h" data-enter>
+    <div class="wrap hero__grid">
+      <div>
+        <h1 id="hero-h" class="in" style="--d:0ms" data-en="The barbershop for the <em>whole family</em>">La barbería de <em>toda la familia</em></h1>
+        <p class="lead in" style="--d:160ms" data-en="From grandpa to the little one, everybody leaves sharp and nobody gets rushed. Patient barbers, a calm room and a corner just for kids.">Del abuelo al nene, todos salen bien recortados y sin prisa. Barberos con paciencia, un ambiente tranquilo y un rincón para los más chiquitos.</p>
+        <div class="actions in" style="--d:240ms">
+          <a class="btn btn--main" data-wa href="https://wa.me/17879449622"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg><span data-en="Book on WhatsApp">Pedir turno por WhatsApp</span></a>
+          <a class="btn btn--line" href="#precios"><span data-en="See prices">Ver precios</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <dl class="facts in" style="--d:320ms">
+          <div><dt>4.7<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg></dt><dd data-en="88 Google reviews">88 reseñas en Google</dd></div>
+          <div><dt>9–6</dt><dd data-en="Tuesday to Saturday">martes a sábado</dd></div>
+          <div><dt>Ave. Pino</dt><dd data-en="Caguas, across from La Familia">Caguas, frente a La Familia</dd></div>
+        </dl>
+      </div>
+      <div class="arch">
+        <svg class="arch__rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse pathLength="1" style="--i:0" cx="50" cy="50" rx="49" ry="49"/>
+          <ellipse pathLength="1" style="--i:1" cx="50" cy="50" rx="30" ry="49"/>
+          <ellipse pathLength="1" style="--i:2" cx="50" cy="50" rx="49" ry="17"/>
+        </svg>
+        <div class="arch__img"><img src="img/hero.jpg" srcset="img/hero-m.jpg 800w, img/hero.jpg 1600w" sizes="(max-width: 860px) 90vw, 46vw" alt="Un barbero tatuado le hace un corte con máquina a un niño sentado en la silla" fetchpriority="high"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="edades" aria-labelledby="ages-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 class="h2" id="ages-h" data-en="A cut for every age">Un corte para cada edad</h2></div>
+        <p data-en="The same care for a first haircut as for the cut a grandpa has worn for forty years.">El mismo cuidado para el primer recorte del nene que para el corte que el abuelo lleva cuarenta años pidiendo.</p>
+      </div>
+      <div class="ages">
+        <a class="age" href="#precios">
+          <div class="age__img"><img src="img/nenes.jpg" alt="Un niño de pelo rizado con capa roja, recién recortado" loading="lazy" style="object-position:50% 30%"></div>
+          <div class="age__body"><h3 data-en="Kids">Los nenes</h3><span class="from" data-assumed><span data-en="from">desde</span> <b>$12</b></span><p data-en="First haircuts, little lines and all the patience in the world.">Primer recorte, rayitas y toda la paciencia del mundo.</p></div>
+        </a>
+        <a class="age" href="#precios">
+          <div class="age__img"><img src="img/fade.jpg" alt="Un barbero marca un fade bajo con la máquina en un joven con barba" loading="lazy" style="object-position:40% 40%"></div>
+          <div class="age__body"><h3 data-en="Young guys">Los muchachos</h3><span class="from" data-assumed><span data-en="from">desde</span> <b>$15</b></span><p data-en="Fades, tapers, designs and the beard in shape.">Fades, taper, diseños y la barba en su sitio.</p></div>
+        </a>
+        <a class="age" href="#precios">
+          <div class="age__img"><img src="img/caballero.jpg" alt="Un barbero de camisa blanca corta el pelo a un cliente en una barbería luminosa" loading="lazy" style="object-position:62% 40%"></div>
+          <div class="age__body"><h3 data-en="Gentlemen">Los caballeros</h3><span class="from" data-assumed><span data-en="from">desde</span> <b>$15</b></span><p data-en="The classic cut, scissors and a clean shave, unhurried.">El corte clásico, tijera y afeitado, sin apuro.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kids sec on-ink" id="nenes" aria-labelledby="kids-h">
+    <div class="wrap kids__grid">
+      <div class="kids__img"><img src="img/nino.jpg" alt="Un niño serio con capa blanca espera su corte en la silla del barbero" loading="lazy"></div>
+      <div>
+        <h2 class="h2" id="kids-h" data-en="The kids have a corner of their own">Los nenes tienen su propio rincón</h2>
+        <p class="kids__lead" data-en="Bringing the little ones for a cut shouldn't be a battle. Here they wait in their own space and sit with barbers who take it slow.">Traer a los nenes a recortarse no tiene que ser una pelea. Aquí esperan en su espacio y se sientan con barberos que van con calma.</p>
+        <ul class="perks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 10.5 12 4l9 6.5V20H3z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 20v-5.5h6V20"/></svg><div><b data-en="A kids' area">Área para niños</b><span data-en="Somewhere to play while their turn comes up.">Un espacio para entretenerse mientras llega su turno.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21Z"/></svg><div><b data-en="Patient barbers">Barberos con paciencia</b><span data-en="If he wriggles, they wait. Nobody gets rushed.">Si se mueve, se espera. Aquí nadie apura a nadie.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.5 20c.6-3.6 2.7-5.5 5.5-5.5s4.9 1.9 5.5 5.5M14 16c.8-1.5 1.8-2.2 3-2.2 2 0 3.6 1.6 4 4.7"/></svg><div><b data-en="Dad and son, same visit">Papá e hijo, en la misma visita</b><span data-en="Book both turns in one message.">Pide los dos turnos en un solo mensaje.</span></div></li>
+        </ul>
+        <a class="btn btn--main" data-wa href="https://wa.me/17879449622"><span data-en="Book the kids' cut">Pedir turno para el nene</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="precios" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 class="h2" id="menu-h" data-en="Clear prices, no surprises">Precios claros, sin sorpresas</h2></div>
+        <p data-en="Every cut finishes with a clean line up. Pay at the shop.">Cada corte termina con su line up limpio. Se paga en el local.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu">
+          <h3 data-en="Haircuts">Cortes</h3>
+          <ul data-assumed>
+            <li><span class="n" data-en="Kids, up to 12">Nenes, hasta 12 años</span><span class="p">$12</span><span class="d" data-en="With all the patience it takes.">Con toda la paciencia que haga falta.</span></li>
+            <li><span class="n" data-en="Classic cut">Corte clásico</span><span class="p">$15</span><span class="d" data-en="Scissors and clipper, styled to finish.">Tijera y máquina, peinado al final.</span></li>
+            <li><span class="n" data-en="Fade or taper">Fade o taper</span><span class="p">$18</span><span class="d" data-en="Skin, low, mid or high.">Skin, low, mid o high.</span></li>
+            <li><span class="n" data-en="Seniors">Personas mayores</span><span class="p">$12</span><span class="d" data-en="Our respect, and a price to match.">Con respeto y precio especial.</span></li>
+          </ul>
+        </div>
+        <div class="menu">
+          <h3 data-en="Beard and details">Barba y detalles</h3>
+          <ul data-assumed>
+            <li><span class="n" data-en="Cut and beard">Corte y barba</span><span class="p">$25</span><span class="d" data-en="The full service, hot towel included.">El servicio completo, con toalla caliente.</span></li>
+            <li><span class="n" data-en="Beard trim">Recorte de barba</span><span class="p">$10</span><span class="d" data-en="Shape, line and razor finish.">Forma, línea y terminación a navaja.</span></li>
+            <li><span class="n" data-en="Design">Diseño</span><span class="p">$5+</span><span class="d" data-en="Lines and designs cut in.">Rayitas y diseños en el corte.</span></li>
+            <li><span class="n" data-en="Eyebrows">Cejas</span><span class="p">$5</span><span class="d" data-en="Clean and natural.">Limpias y naturales.</span></li>
+          </ul>
+        </div>
+        <div class="menu-photo"><img src="img/barbero.jpg" alt="Un barbero tatuado recorta a un niño con la máquina" loading="lazy" style="object-position:50% 30%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calm sec" aria-labelledby="calm-h">
+    <div class="wrap calm__grid">
+      <div>
+        <h2 id="calm-h" class="vh" data-en="A calm barbershop">Una barbería tranquila</h2>
+        <p class="say" data-say data-en="Nobody rushes you here. Soft music, good conversation and a respectful welcome, like at home. You come for a cut and leave having spent a good while.">Aquí nadie te apura. Música suave, buena conversación y un trato de respeto, como en casa. Vienes por un recorte y sales habiendo pasado un buen rato.</p>
+      </div>
+      <div class="calm__side">
+        <div class="ph"><img src="img/gafas.jpg" alt="Un barbero con gafas recorta con máquina a un niño" loading="lazy"></div>
+        <div class="ph"><img src="img/bn.jpg" alt="Un niño mira al frente mientras le pasan la máquina, en blanco y negro" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trabajo" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 class="h2" id="work-h" data-en="How we work at Universal">Así se trabaja en Universal</h2></div>
+        <a class="link" href="https://www.instagram.com/universalbarber_salon/" target="_blank" rel="noopener" data-en="More cuts on Instagram →">Más cortes en Instagram →</a>
+      </div>
+      <div class="gal">
+        <div class="ph"><img src="img/primer.jpg" alt="Un barbero mayor con gafas le hace el primer corte a un niño pequeño, en blanco y negro" loading="lazy"></div>
+        <div class="ph"><img src="img/salon.jpg" alt="Fila de sillas de barbero y espejos en un salón largo y luminoso" loading="lazy" style="object-position:50% 60%"></div>
+        <div class="ph"><img src="img/tijera.jpg" alt="Corte con tijera y peine en un fade" loading="lazy"></div>
+        <div class="ph"><img src="img/equipo.jpg" alt="Máquinas, tijeras y peine sobre una tabla de madera" loading="lazy"></div>
+        <div class="ph"><img src="img/detalle.jpg" alt="Un barbero perfila con la navaja la barba de un cliente" loading="lazy" style="object-position:50% 35%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="resenas" aria-labelledby="rev-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="rev-top">
+        <div class="score">4.7</div>
+        <div>
+          <div class="stars" role="img" aria-label="4.7 de 5 estrellas"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg></div>
+          <h2 class="h2" id="rev-h" style="font-size:clamp(34px,3.8vw,56px)" data-en="Caguas families have spoken">Las familias de Caguas ya hablaron</h2>
+          <p data-en="Real reviews from Google, from grandmothers to visitors from Tampa.">Reseñas reales de Google, de abuelas hasta visitas desde Tampa.</p>
+        </div>
+      </div>
+      <div class="quotes">
+        <figure class="q"><blockquote>Excelente servicio. Ambiente espectacular y acogedor. Muy complacida por el trato a mi nieto.</blockquote><figcaption data-en="A grandmother · Google review">Una abuela · reseña en Google</figcaption></figure>
+        <figure class="q"><blockquote>Recibí un trato excelente, además tienen un buen ambiente tranquilo. Los barberos que allí trabajan son muy profesionales.</blockquote><figcaption data-en="Client · Google review">Cliente · reseña en Google</figcaption></figure>
+        <figure class="q"><blockquote>Excelente servicio. Llegamos de Tampa, pedí servicio y de verdad los recomiendo.</blockquote><figcaption data-en="Visiting from Tampa · Google review">Visita desde Tampa · reseña en Google</figcaption></figure>
+      </div>
+      <p class="rev-link"><a class="link" href="https://www.google.com/maps/search/?api=1&query=Universal+Barber+Salon+Caguas" target="_blank" rel="noopener" data-en="Read all 88 reviews on Google →">Ver las 88 reseñas en Google →</a></p>
+    </div>
+  </section>
+
+  <section class="visit sec on-ink" id="visita" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 class="street" id="visit-h">Ave. Pino</h2>
+      <p class="landmark" data-en="In Caguas, <b>across from La Familia pawn shop</b>. Come by with the whole family or send a WhatsApp and we'll save your time.">En Caguas, <b>frente a la Casa de Empeño La Familia</b>. Pasa con toda la familia o escríbenos por WhatsApp y te guardamos el turno.</p>
+      <div class="visit__grid">
+        <div>
+          <span class="open" id="open"><i></i><span></span></span>
+          <table class="hours" aria-label="Horario">
+            <tbody>
+              <tr data-day="2"><th data-en="Tuesday">Martes</th><td>9 a.m. – 6 p.m.</td></tr>
+              <tr data-day="3"><th data-en="Wednesday">Miércoles</th><td>9 a.m. – 6 p.m.</td></tr>
+              <tr data-day="4"><th data-en="Thursday">Jueves</th><td>9 a.m. – 6 p.m.</td></tr>
+              <tr data-day="5"><th data-en="Friday">Viernes</th><td>9 a.m. – 6 p.m.</td></tr>
+              <tr data-day="6"><th data-en="Saturday">Sábado</th><td>9 a.m. – 6 p.m.</td></tr>
+              <tr data-day="0 1"><th data-en="Sunday and Monday">Domingo y lunes</th><td data-en="Closed">Cerrado</td></tr>
+            </tbody>
+          </table>
+          <div class="actions">
+            <a class="btn btn--main" data-wa href="https://wa.me/17879449622"><span data-en="Book on WhatsApp">Pedir turno por WhatsApp</span></a>
+            <a class="btn btn--line" href="tel:+17879449622" data-en="Call (787) 944-9622">Llamar (787) 944-9622</a>
+          </div>
+          <p style="margin:26px 0 0"><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=18.216928,-66.046793" target="_blank" rel="noopener" data-en="Get directions in Google Maps →">Cómo llegar en Google Maps →</a></p>
+        </div>
+        <div class="map"><iframe title="Mapa de Universal Barber Salon en la Ave. Pino, Caguas" src="https://maps.google.com/maps?q=18.216928,-66.046793&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top" aria-label="Universal Barber Salon, volver arriba">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#13233a" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="8" ry="18.5" fill="none" stroke="#13233a" stroke-width="1.5"/><path d="M2 20h36" stroke="#b4502a" stroke-width="1.5"/><path d="M5.5 11h29M5.5 29h29" stroke="#13233a" stroke-width="1" opacity=".5"/></svg>
+        <span class="logo__txt"><span class="logo__name">Universal</span><span class="logo__sub">Barber Salon · Caguas</span></span>
+      </a>
+      <nav aria-label="Pie de página">
+        <a href="#edades" data-en="Haircuts">Cortes</a>
+        <a href="#precios" data-en="Prices">Precios</a>
+        <a href="#resenas" data-en="Reviews">Reseñas</a>
+        <a href="https://www.instagram.com/universalbarber_salon/" target="_blank" rel="noopener">Instagram</a>
+        <a data-wa href="https://wa.me/17879449622">WhatsApp</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Universal Barber Salon · Ave. Pino, Caguas, Puerto Rico</span>
+      <span data-en="Photos: Unsplash">Fotos: Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Acciones rápidas">
+  <a class="btn btn--line" href="tel:+17879449622" data-en="Call">Llamar</a>
+  <a class="btn btn--main" data-wa href="https://wa.me/17879449622" data-en="Book on WhatsApp">Pedir turno</a>
+</nav>
+
+<script>
+(function () {
+  var PHONE = '17879449622';
+  var MSG = { es: 'Hola, quiero pedir un turno en Universal Barber Salon.', en: 'Hi, I would like to book a haircut at Universal Barber Salon.' };
+  var lang = 'es';
+  var nodes = [].slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function (n) { n.setAttribute('data-es', n.innerHTML); });
+  var say = document.querySelector('[data-say]');
+  var HL = ['nadie', 'apura', 'casa', 'rushes', 'home'];
+
+  function splitSay() {
+    var words = say.textContent.trim().split(/\s+/);
+    say.innerHTML = words.map(function (w) {
+      var bare = w.toLowerCase().replace(/[^a-záéíóúñü]/g, '');
+      return '<span class="w' + (HL.indexOf(bare) > -1 ? ' hl' : '') + '">' + w + '</span>';
+    }).join(' ');
+    paintSay();
+  }
+  function paintSay() {
+    var ws = say.querySelectorAll('.w'); if (!ws.length) return;
+    var r = say.getBoundingClientRect(), vh = window.innerHeight;
+    // progress 0 when the block's top hits 85% of the screen, 1 when its bottom reaches 45%
+    var p = (vh * 0.85 - r.top) / (r.height + vh * 0.4);
+    p = Math.max(0, Math.min(1, p));
+    var n = Math.round(p * ws.length);
+    for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < n);
+  }
+
+  function prNow() {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return { day: days[o.weekday], mins: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  function paintHours() {
+    var n = prNow(), open = n.day >= 2 && n.day <= 6 && n.mins >= 540 && n.mins < 1080;
+    document.querySelectorAll('.hours tr').forEach(function (tr) {
+      var today = tr.getAttribute('data-day').split(' ').indexOf(String(n.day)) > -1;
+      tr.classList.toggle('today', today);
+      if (today) tr.querySelector('th').setAttribute('data-today', lang === 'en' ? 'Today' : 'Hoy');
+    });
+    var el = document.getElementById('open');
+    el.classList.toggle('is-open', open);
+    el.querySelector('span').textContent = open ? (lang === 'en' ? 'Open now · until 6 p.m.' : 'Abierto ahora · hasta las 6 p.m.')
+      : (lang === 'en' ? 'Closed now · Tuesday to Saturday from 9 a.m.' : 'Cerrado ahora · martes a sábado desde las 9 a.m.');
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    nodes.forEach(function (n) { n.innerHTML = n.getAttribute(l === 'en' ? 'data-en' : 'data-es'); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(MSG[l]); });
+    splitSay();
+    paintHours();
+    try { localStorage.setItem('ubs-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  var saved = 'es'; try { saved = localStorage.getItem('ubs-lang') || 'es'; } catch (e) {}
+  setLang(saved);
+
+  var nav = document.getElementById('nav'), bar = document.querySelector('.bar'), hero = document.querySelector('.hero');
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { nav.classList.toggle('scrolled', window.scrollY > 8); paintSay(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', paintSay);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { bar.classList.toggle('show', !es[0].isIntersecting); }).observe(hero);
+})();
+</script>
+</body>
+</html>
